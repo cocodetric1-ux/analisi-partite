@@ -1,4 +1,4 @@
- name: Aggiorna dati calcio
+name: Aggiornamento automatico dati calcio
 
 on:
   schedule:
@@ -9,21 +9,22 @@ permissions:
   contents: write
 
 jobs:
-  update:
+  aggiorna:
     runs-on: ubuntu-latest
+
     steps:
       - name: Scarica repository
         uses: actions/checkout@v4
 
-      - name: Configura Python
+      - name: Installa Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.x'
 
-      - name: Aggiorna dati
+      - name: Aggiorna dati Football Data
         run: python update_football_data.py
 
-      - name: Salva aggiornamento
+      - name: Salva i dati aggiornati
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
